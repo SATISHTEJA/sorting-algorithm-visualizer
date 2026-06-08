@@ -1,0 +1,35 @@
+.footer {
+  margin-top: 60px;
+  padding: 20px 40px;
+  border-radius: 25px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  border-top: 1px solid rgba(255,255,255,0.1);
+
+  background: rgba(15,23,42,0.6);
+  backdrop-filter: blur(10px);
+}
+
+.footer-left p {
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.footer-right {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-right a {
+  color: white;
+  font-size: 1.8rem;
+  transition: 0.3s;
+}
+
+.footer-right a:hover {
+  transform: translateY(-3px);
+  color: #3a5797
+}
