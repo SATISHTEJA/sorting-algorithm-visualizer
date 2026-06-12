@@ -170,7 +170,6 @@ function Home() {
 
           <button
             className="primary-btn full-btn"
-            disabled={array.length === 0}
             onClick={handleManualArray}
           >
             Load Array

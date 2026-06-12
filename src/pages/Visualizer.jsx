@@ -247,7 +247,7 @@ function Visualizer() {
               key={index}
               className="bar"
               style={{
-                height: `${value * 4}px`,
+                height: `${(value / Math.max(...bars, 1)) * 500}px`,
                 background:
                   swapping.includes(index) ||
                     overwriting.includes(index)
