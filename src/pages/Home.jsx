@@ -1,11 +1,16 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import "../styles/Home.css";
+import toast from "react-hot-toast";
 
 function Home() {
   const navigate = useNavigate();
+  const location = useLocation();
 
-  const [algorithm, setAlgorithm] = useState("Bubble Sort");
+  const [selected, setSelected] = useState(
+  location.state?.selectedAlgorithm || "Bubble Sort"
+);
+const [algorithm, setAlgorithm] = useState("Bubble Sort");
   const [manualInput, setManualInput] = useState("");
   const [arraySize, setArraySize] = useState(20);
   const [array, setArray] = useState([]);
@@ -15,15 +20,29 @@ function Home() {
       { length: arraySize },
       () => Math.floor(Math.random() * 100) + 5
     );
+    toast.success("Generated Successfully!");
 
     setArray(newArray);
   };
 
   const handleManualArray = () => {
+    if (!manualInput.trim()) {
+      setArray([]);
+      setManualInput("");
+      toast.error("Please enter numbers.");
+      return;
+    }
+
     const newArray = manualInput
       .split(",")
-      .map((num) => Number(num.trim()))
-      .filter((num) => !isNaN(num));
+      .map((num) => Number(num.trim()));
+
+    if (newArray.some(isNaN)) {
+      setArray([]);
+      setManualInput("");
+      toast.error("Invalid input! Example: 10,20,30");
+      return;
+    }
 
     setArray(newArray);
   };
@@ -44,12 +63,26 @@ function Home() {
         <h2>Supported Algorithms</h2>
 
         <div className="algo-grid">
-          <div className="algo-card">Bubble Sort</div>
-          <div className="algo-card">Selection Sort</div>
-          <div className="algo-card">Insertion Sort</div>
-          <div className="algo-card">Merge Sort</div>
-          <div className="algo-card">Quick Sort</div>
-          <div className="algo-card">Heap Sort</div>
+          {[
+            "Bubble Sort",
+            "Selection Sort",
+            "Insertion Sort",
+            "Merge Sort",
+            "Quick Sort",
+            "Heap Sort",
+          ].map((algo) => (
+            <div
+              key={algo}
+              className="algo-card"
+              onClick={() =>
+                navigate("/algorithms", {
+                  state: { selectedAlgorithm: algo },
+                })
+              }
+            >
+              {algo}
+            </div>
+          ))}
         </div>
 
       </section>
@@ -123,14 +156,23 @@ function Home() {
             >
               Compare All Algorithms
             </button>
-            
+            <button
+              className="primary-btn"
+              onClick={() => {
+                setArray([]);
+                setManualInput("");
+              }}
+            >
+              Reset
+            </button>
+
 
           </div>
           {array.length === 0 && (
-              <p className="hint">
-                Generate or load an array to enable visualization or Comparing All Algorithms.
-              </p>
-            )}
+            <p className="hint">
+              Generate or load an array to enable visualization or Comparing All Algorithms.
+            </p>
+          )}
 
           {array.length > 0 && (
             <div className="preview">
@@ -175,10 +217,10 @@ function Home() {
             Load Array
           </button>
           {array.length === 0 && (
-              <p className="hint">
-                Enter an array to enable visualization or comparing all algorithms.
-              </p>
-            )}
+            <p className="hint">
+              Enter an array to enable visualization or comparing all algorithms.
+            </p>
+          )}
 
           {array.length > 0 && (
             <>
@@ -212,6 +254,15 @@ function Home() {
                   }
                 >
                   Compare All Algorithms
+                </button>
+                <button
+                  className="primary-btn"
+                  onClick={() => {
+                    setArray([]);
+                    setManualInput("");
+                  }}
+                >
+                  Reset
                 </button>
 
               </div>

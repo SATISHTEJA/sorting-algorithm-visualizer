@@ -1,5 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
+import { Toaster } from "react-hot-toast";
+import Algorithms from "./pages/Algorithms";
 import Visualizer from "./pages/Visualizer";
 import Footer from "./components/Footer";
 import Compare from "./pages/Compare";
@@ -14,7 +16,9 @@ function App() {
           path="/compare"
           element={<Compare />}
         />
+        <Route path="/algorithms" element={<Algorithms />} />
       </Routes>
+      <Toaster position="top-center" reverseOrder={false} />
       <Footer />
     </BrowserRouter>
   );
